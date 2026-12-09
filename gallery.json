@@ -1,0 +1,17 @@
+[
+  {
+    "src": "assets/memories/memory-01.jpg",
+    "type": "image",
+    "alt": "Priyanshi and Siddharth memory 1"
+  },
+  {
+    "src": "assets/memories/memory-02.jpg",
+    "type": "image",
+    "alt": "Priyanshi and Siddharth memory 2"
+  },
+  {
+    "src": "assets/memories/memory-03.jpg",
+    "type": "image",
+    "alt": "Priyanshi and Siddharth memory 3"
+  }
+]
