@@ -261,6 +261,7 @@
         .ganesh-icon { height: 60px; width: auto; object-fit: contain; margin: 0 auto 0.75rem; animation: floatIcon 4s ease-in-out infinite; }
         @keyframes floatIcon { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
 
+        .shiv-line { font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: 1.55rem; color: var(--terracotta); letter-spacing: .02em; text-align: center; margin: 0 0 .8rem; }
         .blessings-text { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.05rem; color: var(--text-mid); line-height: 1.5; margin-bottom: 1.75rem; padding: 0 1rem; }
         .couple-block { width: 100%; margin-bottom: 0.5rem; }
         .couple-name { font-family: 'Great Vibes', cursive; font-size: clamp(3.5rem, 11vw, 5.2rem); line-height: 1.1; display: block; letter-spacing: 0.02em; padding: 0.2rem 0; font-weight: normal; }
@@ -566,8 +567,6 @@
         .zt-credit b { font-weight: 600; border-bottom: 1px solid rgba(255,210,124,.4); }
         
     
-        #shlok-section { background: #f8f3ef; display: flex; justify-content: center; }
-        #shlok-section img { display: block; width: 100%; max-width: 540px; height: auto; }
     </style>
 </head>
 <body>
@@ -576,7 +575,7 @@
 <canvas id="petals-canvas"></canvas>
 
 <audio id="bg-audio" loop preload="none">
-    <source src="assets/mangal-rang.mp3" type="audio/mpeg">
+    <source src="assets/mangal-rang-bride.mp3" type="audio/mpeg">
 </audio>
 
 <button id="theme-btn" title="Toggle light theme" aria-label="Toggle light theme" aria-pressed="false">
@@ -608,10 +607,6 @@
 
 <div id="main-content">
 
-    <section id="shlok-section">
-        <img src="assets/shlok.jpg" width="905" height="1600" alt="॥ श्री गणेशाय नमः ॥ वक्रतुण्ड महाकाय सूर्यकोटि समप्रभः। निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा॥">
-    </section>
-
     <section id="hero">
         <video id="hero-bg-video" autoplay loop muted playsinline>
             <source src="assets/background.mp4" type="video/mp4">
@@ -629,8 +624,9 @@
             
             
 
+            <p class="shiv-line">Om Namah Shivaya</p>
             <p class="blessings-text">
-                With the blessings of Namah Shivaya,<br>we invite you to the wedding of
+                With the blessings of Shri Chandrabhal Mani Tiwari &amp; Late Smt. Gayatri Devi,<br>we invite you to the wedding of their beloved grand daughter.
             </p>
 
             <div class="couple-block">
@@ -950,14 +946,20 @@
         if (galleryTimer) window.clearInterval(galleryTimer);
         if (slides.length < 2) return;
 
+        // Always begin with the first picture when the slideshow comes on screen.
         let activeIndex = 0;
-        galleryTimer = window.setInterval(() => {
-            const current = slides[activeIndex];
-            activeIndex = (activeIndex + 1) % slides.length;
-            const next = slides[activeIndex];
-            next.classList.add('is-active');
-            current.classList.remove('is-active');
-        }, 4200);
+        function show(index) {
+            activeIndex = index;
+            slides.forEach((slide, i) => slide.classList.toggle('is-active', i === index));
+        }
+        new IntersectionObserver(([entry]) => {
+            window.clearInterval(galleryTimer);
+            if (entry.isIntersecting) {
+                galleryTimer = window.setInterval(() => show((activeIndex + 1) % slides.length), 4200);
+            } else {
+                show(0);
+            }
+        }, { threshold: 0.35 }).observe(slider);
     }
 
     try {
