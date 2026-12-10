@@ -384,6 +384,7 @@
         .memory-slide { position: absolute; inset: 0; opacity: 0; z-index: 0; transition: opacity 1.35s ease; will-change: opacity; }
         .memory-slide.is-active { opacity: 1; z-index: 2; }
         .memory-slide img { width: 100%; height: 100%; display: block; object-fit: cover; }
+        .memory-slide img[src$="kids.jpg"] { object-fit: contain; background: #fbfaf7; }
         .memory-slide:first-child:last-child { opacity: 1; animation: none; }
         .memory-empty { height: 100%; display: grid; place-items: center; padding: 2rem; text-align: center; color: var(--text-light); font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; font-style: italic; background: rgba(255,255,255,0.45); }
 
@@ -564,6 +565,9 @@
         .zt-credit svg { width: 14px; height: 14px; fill: currentColor; }
         .zt-credit b { font-weight: 600; border-bottom: 1px solid rgba(255,210,124,.4); }
         
+    
+        #shlok-section { background: #f8f3ef; display: flex; justify-content: center; }
+        #shlok-section img { display: block; width: 100%; max-width: 540px; height: auto; }
     </style>
 </head>
 <body>
@@ -572,7 +576,7 @@
 <canvas id="petals-canvas"></canvas>
 
 <audio id="bg-audio" loop preload="none">
-    <source src="assets/bg-audio.mp3" type="audio/mpeg">
+    <source src="assets/mangal-rang.mp3" type="audio/mpeg">
 </audio>
 
 <button id="theme-btn" title="Toggle light theme" aria-label="Toggle light theme" aria-pressed="false">
@@ -604,6 +608,10 @@
 
 <div id="main-content">
 
+    <section id="shlok-section">
+        <img src="assets/shlok.jpg" width="905" height="1600" alt="॥ श्री गणेशाय नमः ॥ वक्रतुण्ड महाकाय सूर्यकोटि समप्रभः। निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा॥">
+    </section>
+
     <section id="hero">
         <video id="hero-bg-video" autoplay loop muted playsinline>
             <source src="assets/background.mp4" type="video/mp4">
@@ -622,7 +630,7 @@
             
 
             <p class="blessings-text">
-                With the blessings of Shri Chandrabhal Mani Tiwari &amp; Late Smt. Gayatri Devi,<br>we invite you to the engagement of their beloved grand daughter.
+                With the blessings of Namah Shivaya,<br>we invite you to the wedding of
             </p>
 
             <div class="couple-block">
@@ -710,7 +718,7 @@
             <div class="memories-inner">
                 <div class="memories-slider" id="memories-slider" aria-label="Our beautiful memories">
                     <figure class="memory-slide is-active">
-                        <img src="assets/memories/memory-01.jpg" alt="Priyanshi and Siddharth memory 1" loading="eager">
+                        <img src="assets/kids.jpg" alt="Priyanshi and Siddharth" loading="eager">
                     </figure>
                 </div>
             </div>
@@ -777,11 +785,13 @@
     <section id="wardrobe-section">
         <div class="text-center reveal">
             <span class="section-label">Dress The Part</span>
-            <h2 class="section-heading" style="color:var(--terracotta)">Dress<br>Code</h2>
-            <p class="reveal reveal-delay-2 mt-4" style="font-style:italic;color:var(--text-light);font-size:1.1rem;margin-bottom:1rem;">What to wear for each celebration</p>
+            <h2 class="section-heading" style="color:var(--terracotta)">Wardrobe<br>Planner</h2>
+            <p class="reveal reveal-delay-2 mt-4" style="font-style:italic;color:var(--text-light);font-size:1.1rem;margin-bottom:1rem;">A style guide for every celebration</p>
         </div>
 
-        <div class="dress-grid"><div class="dress-card reveal"><h3>Haldi</h3><p>Yellow or orange</p></div><div class="dress-card reveal"><h3>Sangeet</h3><p>Vibrant festive wear in colourful shades</p></div></div>
+        <div class="wardrobe-frame reveal reveal-delay-2">
+            <img src="assets/wardrobe-planner.jpg" width="941" height="1672" alt="Wardrobe planner: Haldi in yellow and orange, Sangeet glam and glitterz, Wedding royal ceremonial" loading="lazy">
+        </div>
     </section>
 
     <section id="rsvp-section">
